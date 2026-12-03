@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kanu ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Georgia',serif;
+ background:linear-gradient(140deg,#fff0f5,#fbd4e2,#fff7fa);
+ color:#91425f;
+ text-align:center;
+ overflow-x:hidden;
+}
+section{
+ min-height:90vh;
+ padding:55px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+h1{font-size:clamp(36px,9vw,58px);margin:15px 0}
+h2{font-size:30px}
+p{font-size:17px;line-height:1.8;max-width:520px}
+.card{
+ background:#ffffffd9;
+ padding:27px;
+ border-radius:25px;
+ max-width:500px;
+ width:100%;
+ box-shadow:0 10px 35px #b65d7a25;
+}
+button{
+ background:#e77d9e;
+ color:white;
+ border:0;
+ border-radius:30px;
+ padding:14px 23px;
+ font-size:16px;
+ margin:10px;
+ cursor:pointer;
+}
+button:active{transform:scale(.95)}
+.heart{
+ font-size:55px;
+ animation:pulse 1.4s infinite;
+}
+@keyframes pulse{
+ 50%{transform:scale(1.2)}
+}
+.hidden{display:none}
+.photo{
+ width:100%;
+ max-width:300px;
+ border-radius:20px;
+ margin:15px auto;
+ display:block;
+}
+.float{
+ position:fixed;
+ bottom:-40px;
+ animation:rise 5s linear forwards;
+ pointer-events:none;
+ z-index:10;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(40deg);opacity:0}
+}
+.small{font-size:14px;color:#b16b84}
+</style>
+</head>
+<body>
+
+<section>
+ <div class="heart">💗</div>
+ <p>A little surprise for someone special</p>
+ <h1>Hey Kanu! 🌷</h1>
+ <p>I made something just for you.
+ A tiny little world where everything is about YOU.</p>
+ <button onclick="go('welcome')">
+  Open your surprise 💌
+ </button>
+ <p class="small">Made with lots of love ❤️</p>
+</section>
+
+<section id="welcome">
+ <div class="card">
+  <div class="heart">🥹</div>
+  <h2>Welcome, Kanu!</h2>
+  <p>Do you know how special you are to me?</p>
+  <p>Well, I have a few things to tell you...</p>
+  <button onclick="go('reasons')">
+   Tell me! 💕
+  </button>
+ </div>
+</section>
+
+<section id="reasons">
+ <h2>Why my Kanu is special 💗</h2>
+ <div class="card">
+  <h3 id="reason">
+   Your smile makes my entire day better.
+  </h3>
+  <button onclick="nextReason()">
+   One more reason 🥰
+  </button>
+  <p class="small">There are so many more...</p>
+ </div>
+</section>
+
+<section id="memories">
+ <h2>Our Little Memories 📸</h2>
+ <div class="card">
+  <p>Some moments I wish I could live again.</p>
+
+  <!-- Add your photo links below -->
+  <img class="photo" src="PHOTO_LINK_1" alt="Our memory">
+  <p>My favourite kind of happiness ❤️</p>
+
+  <img class="photo" src="PHOTO_LINK_2" alt="Our memory">
+  <p>Just you and me. 💗</p>
+
+  <button onclick="go('letter')">
+   Something I want to tell you 💌
+  </button>
+ </div>
+</section>
+
+<section id="letter">
+ <h2>A Letter For Kanu 💌</h2>
+ <div class="card">
+  <p>Some feelings are difficult to express...</p>
+  <button onclick="revealLetter()">
+   Open my heart ❤️
+  </button>
+  <div id="letterText" class="hidden">
+   <p>
+   Dear Kanu,
+   </p>
+   <p>
+   I don't know how you do it, but somehow
+   you make my ordinary days feel extraordinary.
+   </p>
+   <p>
+   I love our random conversations, our silly
+   moments, your smile and all the little things
+   that make you YOU.
+   </p>
+   <p>
+   I don't promise perfect days, but I promise
+   to keep making beautiful memories with you.
+   </p>
+   <p>
+   You are my favourite notification,
+   my favourite distraction and my favourite person. ❤️
+   </p>
+   <h3>Forever your person, 💗</h3>
+   <h2>Ansh ❤️</h2>
+  </div>
+ </div>
+</section>
+
+<section id="final">
+ <div class="heart">❤️</div>
+ <h2>One last question, Kanu...</h2>
+ <div class="card">
+  <h2>Will you keep making memories with me? 🥹</h2>
+  <button onclick="yes()">Of course! 💗</button>
+  <button onclick="yes()">Always! 🫶</button>
+  <div id="answer" class="hidden">
+   <h2>YAYYYY! 🥰</h2>
+   <p>
+   I would choose you in every lifetime.
+   Here's to our little world, Kanu. ❤️
+   </p>
+   <div class="heart">💗</div>
+  </div>
+ </div>
+</section>
+
+<footer style="padding:25px">
+ Made with love by Ansh, just for Kanu ❤️
+</footer>
+
+<script>
+const reasons=[
+ "Your smile makes my entire day better. ❤️",
+ "I could talk to you for hours and never get bored.",
+ "Even your smallest efforts mean so much to me.",
+ "You make ordinary moments feel magical.",
+ "I love your cute little ways of making me smile.",
+ "You are my favourite person to annoy. 😂",
+ "Because being with you feels special. 💗",
+ "Simply because you're my Kanu! 🥹"
+];
+
+let count=0;
+
+function nextReason(){
+ count=(count+1)%reasons.length;
+ document.getElementById("reason").textContent=reasons[count];
+ hearts();
+}
+
+function go(id){
+ document.getElementById(id).scrollIntoView({
+ behavior:"smooth"
+ });
+ hearts();
+}
+
+function revealLetter(){
+ document.getElementById("letterText").classList.toggle("hidden");
+ hearts();
+}
+
+function yes(){
+ document.getElementById("answer").classList.remove("hidden");
+ hearts();
+}
+
+function hearts(){
+ for(let i=0;i<18;i++){
+  let h=document.createElement("div");
+  h.className="float";
+  h.textContent=["❤️","💕","💗","🌷","✨"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6500);
+ }
+}
+</script>
+
+</body>
+</html>
